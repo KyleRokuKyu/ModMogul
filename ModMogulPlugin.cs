@@ -9,20 +9,29 @@ using UnityEngine.UI;
 
 namespace ModMogul
 {
-	[BepInPlugin("modmogul.core", "Mod Mogul", "0.5.0")]
+	[BepInPlugin("modmogul.core", "Mod Mogul", "0.5.1")]
 	public class ModMogulPlugin : BaseUnityPlugin
 	{
 		static SettingsSetter _settingsSetter;
 		public static Shader fadeShader;
 		public static Questify Questify;
+		public static string MyModFolder
+        {
+            get; private set;
+        }
+
+		private void Awake()
+        {
+            string dllPath = Info.Location;
+            MyModFolder = Path.GetDirectoryName(dllPath);
+        }
 
 		private void Start ()
 		{
 			new Harmony("modmogul.core").PatchAll();
 
-			string assetPath = Path.Combine(
-									Paths.PluginPath,   // BepInEx/plugins
-									"ModMogul",
+            string assetPath = Path.Combine(
+									MyModFolder,
 									"modmogul.assets");
 			AssetBundle bundle = AssetBundle.LoadFromFile(assetPath);
 			fadeShader = bundle.LoadAsset<Shader>("Fade");
@@ -78,8 +87,7 @@ namespace ModMogul
 			ModListUI.Populate(modsText);
 
 			string path = Path.Combine(
-							Paths.PluginPath,   // BepInEx/plugins
-							"ModMogul",
+							MyModFolder,
 							"ModMogul_Logo.png");
 			Sprite modMogulLogo = Utility.ImportSprite(path);
 
