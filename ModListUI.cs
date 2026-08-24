@@ -39,9 +39,9 @@ namespace ModMogul
 				//sb.Append(" <color=#888888>(");
 				//sb.Append(meta.GUID);
 				//sb.Append(")</color> ");
-				sb.Append("<color=#AAAAAA>v</color>");
+				sb.Append(" <color=#AAAAAA>v");
 				sb.Append(meta.Version);
-
+				sb.Append("</color>");
 				/*
 				// Optional: show the plugin type
 				if (pi.Instance != null)
