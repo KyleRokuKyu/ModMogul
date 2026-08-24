@@ -1,0 +1,6 @@
+.vs/**
+.vshistory/**
+bin/**
+obj/**
+Upload/**
+*.bat
